@@ -48,11 +48,11 @@ export const ExpensesTable: React.FC<ExpensesTableProps> = ({ expenses }) => {
         expDate.getFullYear() === selDate.getFullYear()
       );
     }
-    
+
     let matchesSearch = true;
     if (searchTerm) {
       matchesSearch = expense.company.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                      expense.category.toLowerCase().includes(searchTerm.toLowerCase());
+        expense.category.toLowerCase().includes(searchTerm.toLowerCase());
     }
 
     let matchesCategory = true;
@@ -85,7 +85,7 @@ export const ExpensesTable: React.FC<ExpensesTableProps> = ({ expenses }) => {
 
   return (
     <div className="flex flex-col gap-8 h-full">
-      
+
       {/* Sleek Horizontal Filter Bar */}
       <section className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm shadow-blue-500/5">
         <div className="flex items-end gap-6 flex-wrap md:flex-nowrap">
@@ -93,18 +93,18 @@ export const ExpensesTable: React.FC<ExpensesTableProps> = ({ expenses }) => {
             <label className="font-label-caps text-label-caps text-slate-400">DATE</label>
             <div className="relative group">
               <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#2F2FE4]">calendar_today</span>
-              <input 
+              <input
                 type="date"
                 value={selectedDate}
                 onChange={(e) => { setSelectedDate(e.target.value); setCurrentPage(1); }}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-200 focus:border-[#2F2FE4] focus:ring-0 text-sm font-body-sm text-slate-600 bg-slate-50/50" 
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-200 focus:border-[#2F2FE4] focus:ring-0 text-sm font-body-sm text-slate-600 bg-slate-50/50"
               />
             </div>
           </div>
 
           <div className="flex-1 flex flex-col gap-2 min-w-[150px]">
             <label className="font-label-caps text-label-caps text-slate-400">CATEGORY</label>
-            <CategorySelect 
+            <CategorySelect
               value={selectedCategory}
               onChange={(val) => { setSelectedCategory(val); setCurrentPage(1); }}
               categories={['All Categories', ...CATEGORIES]}
@@ -115,38 +115,38 @@ export const ExpensesTable: React.FC<ExpensesTableProps> = ({ expenses }) => {
             <label className="font-label-caps text-label-caps text-slate-400">PRICE</label>
             <div className="relative group">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#2F2FE4] font-medium text-sm">₹</span>
-              <input 
+              <input
                 type="number"
                 placeholder="Min. Amount"
                 value={minPrice}
                 onChange={(e) => { setMinPrice(e.target.value); setCurrentPage(1); }}
-                className="w-full pl-8 pr-4 py-2.5 rounded-lg border border-slate-200 focus:border-[#2F2FE4] focus:ring-0 text-sm font-body-sm text-slate-600 bg-slate-50/50" 
+                className="w-full pl-8 pr-4 py-2.5 rounded-lg border border-slate-200 focus:border-[#2F2FE4] focus:ring-0 text-sm font-body-sm text-slate-600 bg-slate-50/50"
               />
             </div>
           </div>
 
           <div className="flex-[1.5] flex flex-col gap-2 min-w-[200px]">
             <label className="font-label-caps text-label-caps text-slate-400">DETAILS</label>
-            <input 
-              type="text" 
-              placeholder="Search merchant, ID, or notes..." 
+            <input
+              type="text"
+              placeholder="Search merchant, ID, or notes..."
               value={searchTerm}
               onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
-              className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-[#2F2FE4] focus:ring-0 text-sm font-body-sm text-slate-600 bg-slate-50/50" 
+              className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-[#2F2FE4] focus:ring-0 text-sm font-body-sm text-slate-600 bg-slate-50/50"
             />
           </div>
 
           <div className="flex items-center gap-2">
-            <button 
+            <button
               disabled={status === 'loading'}
               onClick={async () => {
                 setStatus('loading');
                 try {
-                  const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL || 'http://localhost:5678/webhook/spt';
+                  const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL || 'https://n8n.apexflowai.in/webhook/spt';
                   const response = await fetch(webhookUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
+                    body: JSON.stringify({
                       action: 'log_expense',
                       timestamp: new Date().toISOString(),
                       filters: {
@@ -175,21 +175,20 @@ export const ExpensesTable: React.FC<ExpensesTableProps> = ({ expenses }) => {
                   setTimeout(() => setStatus('idle'), 3000);
                 }
               }}
-              className={`px-8 py-2.5 rounded-lg font-semibold active:scale-95 transition-all h-[45px] shadow-lg flex items-center justify-center gap-2 whitespace-nowrap min-w-[140px] ${
-                status === 'loading' ? 'bg-slate-400 cursor-not-allowed text-white shadow-none' :
-                status === 'success' ? 'bg-emerald-500 text-white shadow-emerald-100' :
-                status === 'error' ? 'bg-rose-500 text-white shadow-rose-100' :
-                'bg-[#2F2FE4] text-white hover:bg-blue-700 shadow-blue-200'
-              }`}
+              className={`px-8 py-2.5 rounded-lg font-semibold active:scale-95 transition-all h-[45px] shadow-lg flex items-center justify-center gap-2 whitespace-nowrap min-w-[140px] ${status === 'loading' ? 'bg-slate-400 cursor-not-allowed text-white shadow-none' :
+                  status === 'success' ? 'bg-emerald-500 text-white shadow-emerald-100' :
+                    status === 'error' ? 'bg-rose-500 text-white shadow-rose-100' :
+                      'bg-[#2F2FE4] text-white hover:bg-blue-700 shadow-blue-200'
+                }`}
             >
               <span className={`material-symbols-outlined text-lg ${status === 'loading' ? 'animate-spin' : ''}`}>
-                {status === 'loading' ? 'sync' : 
-                 status === 'success' ? 'check_circle' : 
-                 status === 'error' ? 'error' : 'add_circle'}
+                {status === 'loading' ? 'sync' :
+                  status === 'success' ? 'check_circle' :
+                    status === 'error' ? 'error' : 'add_circle'}
               </span>
-              {status === 'loading' ? 'Logging...' : 
-               status === 'success' ? 'Successful' : 
-               status === 'error' ? 'Failed' : 'Log Expense'}
+              {status === 'loading' ? 'Logging...' :
+                status === 'success' ? 'Successful' :
+                  status === 'error' ? 'Failed' : 'Log Expense'}
             </button>
           </div>
         </div>
@@ -259,14 +258,14 @@ export const ExpensesTable: React.FC<ExpensesTableProps> = ({ expenses }) => {
             Showing {filteredExpenses.length > 0 ? startIndex + 1 : 0}-{Math.min(startIndex + itemsPerPage, filteredExpenses.length)} of {filteredExpenses.length} transactions
           </p>
           <div className="flex gap-2">
-            <button 
+            <button
               onClick={handlePrev}
               disabled={currentPage === 1}
               className="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-white rounded-lg border border-transparent hover:border-slate-200 transition-all disabled:opacity-50"
             >
               Previous
             </button>
-            <button 
+            <button
               onClick={handleNext}
               disabled={currentPage === totalPages || totalPages === 0}
               className="px-4 py-2 text-sm font-semibold text-[#2F2FE4] bg-[#2F2FE4]/5 rounded-lg hover:bg-[#2F2FE4]/10 transition-all disabled:opacity-50"

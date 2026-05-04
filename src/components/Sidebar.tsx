@@ -10,10 +10,10 @@ interface SidebarProps {
   onToggleCollapse?: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ 
-  currentView, 
-  onNavigate, 
-  isOpen = false, 
+export const Sidebar: React.FC<SidebarProps> = ({
+  currentView,
+  onNavigate,
+  isOpen = false,
   onClose,
   isCollapsed = false,
   onToggleCollapse
@@ -61,13 +61,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <button
                   onClick={() => handleNavigate(item.id)}
                   title={isCollapsed ? item.label : ''}
-                  className={`w-full text-left flex items-center gap-3 px-6 py-3.5 transition-all duration-300 ${
-                    isCollapsed ? 'lg:px-0 lg:justify-center' : ''
-                  } ${
-                    isActive
+                  className={`w-full text-left flex items-center gap-3 px-6 py-3.5 transition-all duration-300 ${isCollapsed ? 'lg:px-0 lg:justify-center' : ''
+                    } ${isActive
                       ? 'text-[#2F2FE4] font-semibold bg-[#2F2FE4]/5 border-r-4 border-[#2F2FE4]'
                       : 'text-slate-500 hover:bg-slate-50'
-                  }`}
+                    }`}
                 >
                   <span className={`material-symbols-outlined ${isActive ? 'fill-current' : ''}`}>{item.icon}</span>
                   <span className={`font-body-md whitespace-nowrap transition-all duration-300 ${isCollapsed ? 'lg:opacity-0 lg:w-0 overflow-hidden' : 'opacity-100 w-auto'}`}>
@@ -81,16 +79,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       <div className={`p-6 mt-auto border-t border-slate-50 transition-all duration-300 ${isCollapsed ? 'lg:p-4' : ''}`}>
-        <button 
+        <button
           disabled={status === 'loading'}
           onClick={async () => {
             setStatus('loading');
             try {
-              const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL || 'http://localhost:5678/webhook/spt';
+              const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL || 'https://n8n.apexflowai.in/webhook/spt';
               const response = await fetch(webhookUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 
+                body: JSON.stringify({
                   action: 'log_expense',
                   source: 'sidebar',
                   timestamp: new Date().toISOString()
@@ -109,24 +107,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
               setTimeout(() => setStatus('idle'), 3000);
             }
           }}
-          className={`w-full py-3 rounded-2xl font-semibold flex items-center justify-center gap-2 active:scale-95 duration-150 shadow-lg transition-all ${
-            isCollapsed ? 'lg:p-0 lg:h-12 lg:w-12 mx-auto' : ''
-          } ${
-            status === 'loading' ? 'bg-slate-400 cursor-not-allowed text-white shadow-none' :
-            status === 'success' ? 'bg-emerald-500 text-white shadow-emerald-100' :
-            status === 'error' ? 'bg-rose-500 text-white shadow-rose-100' :
-            'bg-[#2F2FE4] text-white shadow-blue-200'
-          }`}
+          className={`w-full py-3 rounded-2xl font-semibold flex items-center justify-center gap-2 active:scale-95 duration-150 shadow-lg transition-all ${isCollapsed ? 'lg:p-0 lg:h-12 lg:w-12 mx-auto' : ''
+            } ${status === 'loading' ? 'bg-slate-400 cursor-not-allowed text-white shadow-none' :
+              status === 'success' ? 'bg-emerald-500 text-white shadow-emerald-100' :
+                status === 'error' ? 'bg-rose-500 text-white shadow-rose-100' :
+                  'bg-[#2F2FE4] text-white shadow-blue-200'
+            }`}
         >
           <span className={`material-symbols-outlined ${status === 'loading' ? 'animate-spin' : ''}`}>
-            {status === 'loading' ? 'sync' : 
-             status === 'success' ? 'check_circle' : 
-             status === 'error' ? 'error' : 'add'}
+            {status === 'loading' ? 'sync' :
+              status === 'success' ? 'check_circle' :
+                status === 'error' ? 'error' : 'add'}
           </span>
           <span className={`transition-all duration-300 whitespace-nowrap ${isCollapsed ? 'lg:hidden' : 'block'}`}>
-            {status === 'loading' ? 'Logging...' : 
-             status === 'success' ? 'Successful' : 
-             status === 'error' ? 'Failed' : 'Log Expense'}
+            {status === 'loading' ? 'Logging...' :
+              status === 'success' ? 'Successful' :
+                status === 'error' ? 'Failed' : 'Log Expense'}
           </span>
         </button>
       </div>
@@ -150,12 +146,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Mobile Sidebar Drawer */}
       <aside
-        className={`fixed h-screen w-64 left-0 top-0 border-r border-slate-100 bg-white z-50 flex flex-col transform transition-transform duration-300 ease-out lg:hidden ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed h-screen w-64 left-0 top-0 border-r border-slate-100 bg-white z-50 flex flex-col transform transition-transform duration-300 ease-out lg:hidden ${isOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         <SidebarContent />
       </aside>
     </>
   );
-};
+};

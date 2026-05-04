@@ -86,7 +86,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClick={async () => {
             setStatus('loading');
             try {
-              const response = await fetch('http://localhost:5678/webhook/spt', {
+              const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL || 'http://localhost:5678/webhook/spt';
+              const response = await fetch(webhookUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ 
